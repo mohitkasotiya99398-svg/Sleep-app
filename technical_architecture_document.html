@@ -1,0 +1,21 @@
+# Technical Architecture: Nocturne Serenity
+
+## 1. Authentication & User Management (Login System)
+*   **Provider:** Firebase Auth or NextAuth.js for secure, social (Google/Apple), and email-based login.
+*   **Flow:** Onboarding -> Sign Up -> Preference Setting -> Home.
+*   **Session Management:** JWT tokens stored securely to maintain user state across sessions.
+
+## 2. Database Schema (Cloud Firestore / PostgreSQL)
+*   **Users Collection:** `uid`, `email`, `preferences`, `subscription_status`, `sleep_goal`.
+*   **Analytics Collection:** `uid`, `date`, `sleep_score`, `rem_duration`, `light_sleep_duration`.
+*   **Content Library:** `track_id`, `title`, `category` (Story/Music/Atmosphere), `url`, `duration`.
+
+## 3. API Integration Layer
+*   **End-point:** `/api/v1/recommendations`: Fetches personalized tracks based on user history and goals.
+*   **End-point:** `/api/v1/sync`: Syncs local biometric data (if available) to the database for analysis.
+*   **End-point:** `/api/v1/subscription`: Validates Stripe/App Store receipts.
+
+## 4. Sound Effects & Audio Engine
+*   **Engine:** Web Audio API or Howler.js for seamless looping and cross-fading.
+*   **Binaural Beats & 8D Audio:** Specialized processing layer to handle spatial audio rendering for "Celestial Voyages."
+*   **SFX:** Subtle UI audio feedback (clicks, successful redemption) designed to be non-intrusive and low-frequency.
